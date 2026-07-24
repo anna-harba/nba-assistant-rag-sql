@@ -1,0 +1,17 @@
+﻿question,category,ground_truth,baseline_answer,after_sql_answer,baseline_score,after_sql_score,improvement
+Which player scored the most points?,simple,Shai Gilgeous-Alexander|2485,Karl-Anthony Towns.,Shai Gilgeous-Alexander a marqué le plus de points avec 2485.,0,1,1
+Who has the best 3-point percentage?,simple,Seth Curry|44.57,The documents do not contain enough information to determine who has the best 3-point percentage.,"Seth Curry a le meilleur pourcentage à 3 points avec **44,57 %** (82/184).",0,1,1
+Who are the top 5 rebounders?,complex,Ivica Zubac|Domantas Sabonis|Karl-Anthony Towns|Nikola Jokić|Jalen Duren,"The top 5 rebounders from the provided context are:
+
+1. Nikola Jokić - 784 rebounds
+2. Giannis Antetokounmpo - 791 rebounds
+3. Anthony Edwards - 719 rebounds
+4. Jayson Tatum - 662 rebounds
+5. Devin Booker - 653 rebounds","Voici les 5 meilleurs rebondeurs de la saison selon les données disponibles :
+
+1. **Ivica Zubac** (LAC) - 1008 rebonds
+2. **Domantas Sabonis** (SAC) - 973 rebonds
+3. **Karl-Anthony Towns** (NYK) - 922 rebonds
+4. **Nikola Jokić** (DEN) - 889 rebonds
+5. **Jalen Duren** (DET) - 803 rebonds",1,1,0
+Who has the best 3-point percentage this season?,noisy,Seth Curry|44.57,Max Strus (CLE) with a 3-point percentage of 38.6%.,"Seth Curry a le meilleur pourcentage à trois points cette saison avec **44,57%** (82/184).",0,1,1

@@ -1,0 +1,5 @@
+question,ground_truth,category
+Which player scored the most points?,Shai Gilgeous-Alexander|2485,simple
+Who has the best 3-point percentage?,Seth Curry|44.57,simple
+Who are the top 5 rebounders?,Ivica Zubac|Domantas Sabonis|Karl-Anthony Towns|Nikola Jokić|Jalen Duren,complex
+Who has the best 3-point percentage this season?,Seth Curry|44.57,noisy
