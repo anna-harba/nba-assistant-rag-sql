@@ -40,6 +40,9 @@ logs/
 *.swp
 *.swo
 *~
+# Temporary Office files
+.~lock.*#
+~$*
 
 # Fichiers de données
 data/
