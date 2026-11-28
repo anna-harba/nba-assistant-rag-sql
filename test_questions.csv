@@ -1,5 +1,21 @@
 question,ground_truth,category
 Which player scored the most points?,Shai Gilgeous-Alexander|2485,simple
-Who has the best 3-point percentage?,Seth Curry|44.57,simple
+Who has the best 3-point percentage among players with at least 100 attempts?,Seth Curry|45.6,simple
+Which player recorded the most assists?,Trae Young|882,simple
+Which player recorded the most steals?,Dyson Daniels|228,simple
+Which player recorded the most blocks?,Victor Wembanyama|175,simple
+Who made the most free throws?,Shai Gilgeous-Alexander|600,simple
+Who recorded the most triple-doubles?,Nikola Jokić|34,simple
+Who attempted the most three-point shots?,Anthony Edwards|814,simple
 Who are the top 5 rebounders?,Ivica Zubac|Domantas Sabonis|Karl-Anthony Towns|Nikola Jokić|Jalen Duren,complex
-Who has the best 3-point percentage this season?,Seth Curry|44.57,noisy
+Who are the top 3 players by total points?,Shai Gilgeous-Alexander|Anthony Edwards|Nikola Jokić,complex
+Who are the top 3 players by total assists?,Trae Young|Nikola Jokić|James Harden,complex
+Who are the top 3 players by total blocks?,Victor Wembanyama|Brook Lopez|Myles Turner,complex
+Who are the top 3 players by defensive rebounds?,Ivica Zubac|Domantas Sabonis|Karl-Anthony Towns,complex
+Who has the highest three-point percentage among players with at least 200 attempts?,Zach LaVine|44.6,complex
+"Hey, who was the biggest scorer in this dataset?",Shai Gilgeous-Alexander|2485,noisy
+Can u tell me who dished out the most assists?,Trae Young|882,noisy
+"Who was the king of rebounds, like overall total?",Ivica Zubac|1008,noisy
+Which guy got the most steals overall pls?,Dyson Daniels|228,noisy
+"Who blocked the most shots, not per game but total?",Victor Wembanyama|175,noisy
+Who was the best from downtown with at least 100 attempts?,Seth Curry|45.6,noisy
