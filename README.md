@@ -1,135 +1,196 @@
-# Assistant RAG avec Mistral
+# NBA AI Assistant — RAG & SQL
 
-Ce projet implémente un assistant virtuel basé sur le modèle Mistral, utilisant la technique de Retrieval-Augmented Generation (RAG) pour fournir des réponses précises et contextuelles à partir d'une base de connaissances personnalisée.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Mistral AI](https://img.shields.io/badge/Mistral-AI-orange)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-blue)
+![SQL](https://img.shields.io/badge/SQL-Database-336791)
+![RAGAS](https://img.shields.io/badge/RAGAS-Evaluation-green)
+
+## Présentation du projet
+
+Développement d'un assistant conversationnel intelligent spécialisé dans les données de la NBA, combinant les modèles de langage Mistral, la génération augmentée par récupération (RAG) et l'interrogation de données structurées avec SQL.
+
+Ce projet vise à améliorer la pertinence des réponses générées par un LLM en s'appuyant sur des sources documentaires et des données statistiques.
+
+## Objectifs
+
+- Développer un assistant conversationnel spécialisé dans la NBA.
+- Exploiter des données structurées et non structurées.
+- Améliorer la pertinence des réponses grâce au RAG.
+- Intégrer un outil SQL pour les questions statistiques.
+- Évaluer les performances de l'assistant avec RAGAS.
+- Proposer une interface utilisateur interactive avec Streamlit.
 
 ## Fonctionnalités
 
-- 🔍 **Recherche sémantique** avec FAISS pour trouver les documents pertinents
-- 🤖 **Génération de réponses** avec les modèles Mistral (Small ou Large)
-- ⚙️ **Paramètres personnalisables** (modèle, nombre de documents, score minimum)
+- Recherche sémantique de documents avec FAISS.
+- Génération de réponses contextualisées avec Mistral AI.
+- Interrogation de données statistiques avec SQL.
+- Génération et stockage des embeddings.
+- Personnalisation des paramètres de recherche.
+- Évaluation de la qualité des réponses.
+- Interface conversationnelle avec Streamlit.
 
-## Prérequis
+## Architecture fonctionnelle
 
-- Python 3.9+ 
-- Clé API Mistral (obtenue sur [console.mistral.ai](https://console.mistral.ai/))
+```mermaid
+flowchart TD
+    A[Question utilisateur] --> B[Assistant NBA]
+    B --> C[Recherche RAG]
+    B --> D[Outil SQL]
+    C --> E[Index vectoriel FAISS]
+    D --> F[Données NBA]
+    E --> G[Mistral LLM]
+    F --> G
+    G --> H[Réponse utilisateur]
+    H --> I[Évaluation RAGAS]
+```
+
+## Stack technique
+
+| Technologie | Utilisation |
+|---|---|
+| Python | Développement de l'application |
+| Mistral AI | Génération de réponses et embeddings |
+| RAG | Enrichissement contextuel des réponses |
+| FAISS | Indexation et recherche vectorielle |
+| SQL | Interrogation des données structurées |
+| Streamlit | Interface utilisateur |
+| RAGAS | Évaluation des réponses |
+| Git / GitHub | Gestion de versions |
+
+## Évaluation et résultats
+
+Une première évaluation comparative a été réalisée sur un jeu de quatre questions afin d'analyser l'apport de l'approche RAG et SQL.
+
+| Approche | Réponses correctes |
+|---|---:|
+| Approche de référence | 1/4 |
+| Approche enrichie | 4/4 |
+
+Ces résultats préliminaires illustrent le potentiel de l'approche enrichie, mais la taille limitée du jeu de test ne permet pas de généraliser les performances.
+
+### Perspectives d'amélioration
+
+- Étendre le jeu d'évaluation à au moins 20 questions.
+- Diversifier les questions simples, complexes et bruitées.
+- Approfondir l'évaluation des réponses avec RAGAS.
+- Améliorer la robustesse de l'interrogation SQL.
+- Analyser les erreurs et les hallucinations du modèle.
+
+## Structure du projet
+
+```text
+nba-assistant-rag-sql/
+├── inputs/
+├── utils/
+├── vector_db/
+├── MistralChat.py
+├── agent_integration_example.py
+├── indexer.py
+├── evaluate_ragas.py
+├── test_questions.csv
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
 ## Installation
 
-1. **Cloner le dépôt**
+### 1. Cloner le dépôt
 
 ```bash
-git clone <url-du-repo>
-cd <nom-du-repo>
+git clone https://github.com/userANNA123/nba-assistant-rag-sql.git
+cd nba-assistant-rag-sql
 ```
 
-2. **Créer un environnement virtuel**
+### 2. Créer un environnement virtuel
 
 ```bash
-# Création de l'environnement virtuel
 python -m venv venv
+```
 
-# Activation de l'environnement virtuel
-# Sur Windows
+Windows :
+
+```bash
 venv\Scripts\activate
-# Sur macOS/Linux
+```
+
+macOS / Linux :
+
+```bash
 source venv/bin/activate
 ```
 
-3. **Installer les dépendances**
+### 3. Installer les dépendances
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. **Configurer la clé API**
+### 4. Configurer la clé API Mistral
 
-Créez un fichier `.env` à la racine du projet avec le contenu suivant :
+Créer un fichier `.env` à la racine du projet :
 
+```env
+MISTRAL_API_KEY=votre_cle_api_mistral
 ```
-MISTRAL_API_KEY=votre_clé_api_mistral
-```
 
-## Structure du projet
+La clé API peut être obtenue sur :
+https://console.mistral.ai/
 
-```
-.
-├── MistralChat.py          # Application Streamlit principale
-├── indexer.py              # Script pour indexer les documents
-├── inputs/                 # Dossier pour les documents sources
-├── vector_db/              # Dossier pour l'index FAISS et les chunks
-├── database/               # Base de données SQLite pour les interactions
-└── utils/                  # Modules utilitaires
-    ├── config.py           # Configuration de l'application
-    ├── database.py         # Gestion de la base de données
-    └── vector_store.py     # Gestion de l'index vectoriel
-
-```
+Ne jamais publier le fichier `.env` ni les clés API sur GitHub.
 
 ## Utilisation
 
-### 1. Ajouter des documents
+### Indexation des documents
 
-Placez vos documents dans le dossier `inputs/`. Les formats supportés sont :
-- PDF
-- TXT
-- DOCX
-- CSV
-- JSON
-
-Vous pouvez organiser vos documents dans des sous-dossiers pour une meilleure organisation.
-
-### 2. Indexer les documents
-
-Exécutez le script d'indexation pour traiter les documents et créer l'index FAISS :
+Placer les documents sources dans le dossier `inputs/`, puis exécuter :
 
 ```bash
 python indexer.py
 ```
 
-Ce script va :
-1. Charger les documents depuis le dossier `inputs/`
-2. Découper les documents en chunks
-3. Générer des embeddings avec Mistral
-4. Créer un index FAISS pour la recherche sémantique
-5. Sauvegarder l'index et les chunks dans le dossier `vector_db/`
+Cette étape permet de charger les documents, de les découper en chunks, de générer les embeddings et de construire l'index vectoriel FAISS.
 
-### 3. Lancer l'application
+### Lancer l'application
 
 ```bash
 streamlit run MistralChat.py
 ```
 
-L'application sera accessible à l'adresse http://localhost:8501 dans votre navigateur.
+L'application est accessible à l'adresse :
 
+http://localhost:8501
 
-## Modules principaux
+### Lancer l'évaluation
 
-### `utils/vector_store.py`
+```bash
+python evaluate_ragas.py
+```
 
-Gère l'index vectoriel FAISS et la recherche sémantique :
-- Chargement et découpage des documents
-- Génération des embeddings avec Mistral
-- Création et interrogation de l'index FAISS
+## Compétences mobilisées
 
-### `utils/query_classifier.py`
+- Intelligence artificielle générative
+- Large Language Models (LLM)
+- Retrieval-Augmented Generation (RAG)
+- Vectorisation et recherche sémantique
+- Analyse de données et SQL
+- Évaluation des systèmes conversationnels
+- Développement d'applications interactives
+- Gestion de versions avec Git
 
-Détermine si une requête nécessite une recherche RAG :
-- Analyse des mots-clés
-- Classification avec le modèle Mistral
-- Détection des questions spécifiques vs générales
+## Contexte
 
-### `utils/database.py`
+Projet réalisé dans le cadre de la formation Data Scientist chez OpenClassrooms.
 
-Gère la base de données SQLite pour les interactions :
-- Enregistrement des questions et réponses
-- Stockage des feedbacks utilisateurs
-- Récupération des statistiques
+## Auteur
 
-## Personnalisation
+**Anna Harba**
 
-Vous pouvez personnaliser l'application en modifiant les paramètres dans `utils/config.py` :
-- Modèles Mistral utilisés
-- Taille des chunks et chevauchement
-- Nombre de documents par défaut
-- Nom de la commune ou organisation
+Data Analyst | Data Science & MLOps
+
+[GitHub](https://github.com/userANNA123)
+
 
