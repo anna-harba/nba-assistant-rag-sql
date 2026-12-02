@@ -101,7 +101,7 @@ nba-assistant-rag-sql/
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/userANNA123/nba-assistant-rag-sql.git
+git clone https://github.com/anna-harba/nba-assistant-rag-sql.git
 cd nba-assistant-rag-sql
 ```
 
@@ -191,6 +191,6 @@ Projet réalisé dans le cadre de la formation Data Scientist chez OpenClassroom
 
 Data Analyst | Data Science & MLOps
 
-[GitHub](https://github.com/userANNA123)
+[GitHub](https://github.com/anna-harba)
 
 
